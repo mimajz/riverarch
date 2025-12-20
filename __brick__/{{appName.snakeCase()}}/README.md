@@ -150,6 +150,10 @@ flutter pub run flutter_launcher_icons:main
 
 Splash screen configuration is managed via `flutter_native_splash.yaml`.
 
+```bash
+flutter pub run flutter_native_splash:create
+```
+
 ## Dependencies
 
 Key dependencies:

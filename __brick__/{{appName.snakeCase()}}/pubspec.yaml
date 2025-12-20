@@ -84,7 +84,7 @@ flutter_launcher_icons:
   image_path_ios_dark_transparent: "assets/icon/icon_dark.png"
   image_path_ios_tinted_grayscale: "assets/icon/icon_grayscale.png"
   web:
-    generate: true
+    generate: false
   macos:
     generate: false
   windows:
