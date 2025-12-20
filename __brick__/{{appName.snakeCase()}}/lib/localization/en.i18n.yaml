@@ -1,0 +1,7 @@
+common:
+  appName: "{{appName}}"
+
+navigation:
+  tabs:
+    home: Home
+    settings: Settings

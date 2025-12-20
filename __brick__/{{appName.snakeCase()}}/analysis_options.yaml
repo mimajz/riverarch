@@ -1,0 +1,20 @@
+include: package:very_good_analysis/analysis_options.yaml
+analyzer:
+  errors:
+    flutter_style_todos: ignore
+    public_member_api_docs: ignore
+  exclude: [build/**, lib/**.freezed.dart, lib/**.g.dart]
+
+  plugins:
+    - custom_lint
+
+# formatter:
+#       page_width: 120
+
+linter:
+  rules:
+    # Enable additional linting rules
+    prefer_const_constructors: true
+    prefer_const_literals_to_create_immutables: true
+    avoid_print: true
+    prefer_single_quotes: true
