@@ -11,9 +11,9 @@ import 'package:{{appName.snakeCase()}}/config/providers.dart';
 {{#useHive}}import 'package:{{appName.snakeCase()}}/hive/hive_registrar.g.dart';{{/useHive}}
 import 'package:{{appName.snakeCase()}}/localization/translations.g.dart';
 import 'package:{{appName.snakeCase()}}/logging/app_logger.dart';
-import 'package:path_provider/path_provider.dart';
+{{#useHive}}import 'package:path_provider/path_provider.dart';{{/useHive}}
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:timezone/data/latest.dart';
+import 'package:timezone/data/latest_all.dart';
 import 'package:timezone/timezone.dart';
 
 Future<void> main() async {
@@ -27,14 +27,19 @@ Future<void> main() async {
 
       await LocaleSettings.useDeviceLocale();
 
-      // Initialize timezone data for scheduling
+      // Full IANA set so device zones missing from the default subset still resolve.
+      // On failure, keep the UTC default from initializeTimeZones() and continue.
       initializeTimeZones();
-
-      final currentTimeZone = await FlutterTimezone.getLocalTimezone();
-      final localTimeZone = getLocation(currentTimeZone.identifier);
-      setLocalLocation(localTimeZone);
-
-      debugPrint('Local timezone: ${localTimeZone.name}');
+      try {
+        final currentTimeZone = await FlutterTimezone.getLocalTimezone().timeout(
+          const Duration(seconds: 2),
+        );
+        final localTimeZone = getLocation(currentTimeZone.identifier);
+        setLocalLocation(localTimeZone);
+        debugPrint('Local timezone: ${localTimeZone.name}');
+      } catch (error, stack) {
+        debugPrint('Timezone setup failed, staying on UTC: $error\n$stack');
+      }
 
       // init Logging
       initLog();

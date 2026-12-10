@@ -28,9 +28,9 @@ Future<void> run(HookContext context) async {
     progress.complete('flutter packages get completed');
   }
 
-  // Run `dart run build_runner build --delete-conflicting-outputs`
-  result = await Process.run(
-      'dart', ['run', 'build_runner', 'build', '--delete-conflicting-outputs']);
+  // build_runner 2.16+ deletes conflicting outputs by default.
+  // The old --delete-conflicting-outputs flag is ignored.
+  result = await Process.run('dart', ['run', 'build_runner', 'build']);
 
   if (result.exitCode != 0) {
     progress.fail('build_runner build failed: ${result.stderr}');

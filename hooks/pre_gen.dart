@@ -10,5 +10,7 @@ void run(HookContext context) {
 
   final database = context.vars['database'];
   context.logger.info('database: $database!');
+  // Mutually exclusive database backends (enum prompt).
   context.vars['useHive'] = database == 'hive';
+  context.vars['useDrift'] = database == 'drift';
 }

@@ -15,7 +15,8 @@ A Mason brick for generating Flutter applications with Riverpod architecture, Go
 - **Material Design 3** with light and dark themes
 - **Code Generation** for routes, providers, and models
 - **Optional Backend** integration (AppWrite)
-- **Optional Database** support (Hive)
+- **Optional Database** support (Hive or Drift)
+- **riverpod_lint** via Dart's analysis_server_plugin (no `custom_lint`)
 
 ## Installation
 
@@ -42,7 +43,7 @@ The brick will prompt you for:
 - **App Name**: The name of your application
 - **Organization ID**: Your organization identifier (e.g., `com.example`)
 - **Backend**: Choose between no backend or AppWrite integration
-- **Database**: Choose between no database or Hive local storage
+- **Database**: Choose between no database, Hive, or Drift local storage
 
 ## Generated Project Structure
 
@@ -64,6 +65,8 @@ lib/
 ├── logging/                 # Logging utilities
 └── theme/                   # Theme configuration
 ```
+
+When Drift is selected, a `lib/database/` folder is also generated with a starter schema and Riverpod provider. When Hive is selected, a `lib/hive/` folder is generated for adapters.
 
 ## Key Features
 
@@ -103,12 +106,14 @@ The generated project includes:
 - `slang` - Localization
 - `freezed` - Immutable classes
 - `flutter_hooks` - React hooks for Flutter
+- `riverpod_lint` - Riverpod analyzer plugin (configured in `analysis_options.yaml`)
 - Optional: `appwrite` (if backend selected)
-- Optional: `hive_ce` (if database selected)
+- Optional: `hive_ce` (if Hive database selected)
+- Optional: `drift` / `drift_flutter` (if Drift database selected)
 
 ## Requirements
 
-- Flutter SDK ^3.10.4 or higher
+- Flutter SDK 3.50 or higher (Dart 3.14; required by current Riverpod, GoRouter, and analyzer plugins)
 - Dart SDK
 - Mason CLI
 
@@ -117,7 +122,9 @@ The generated project includes:
 - [Mason Documentation][1]
 - [Riverpod Documentation][2]
 - [GoRouter Documentation][3]
+- [Drift Documentation][4]
 
 [1]: https://docs.brickhub.dev
 [2]: https://riverpod.dev
 [3]: https://pub.dev/packages/go_router
+[4]: https://drift.simonbinder.eu

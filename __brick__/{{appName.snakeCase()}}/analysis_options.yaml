@@ -1,12 +1,19 @@
 include: package:very_good_analysis/analysis_options.yaml
+
+# riverpod_lint 3.1+ uses analysis_server_plugin (no custom_lint host).
+plugins:
+  riverpod_lint: ^3.2.0
+
 analyzer:
   errors:
     flutter_style_todos: ignore
     public_member_api_docs: ignore
-  exclude: [build/**, lib/**.freezed.dart, lib/**.g.dart]
-
-  plugins:
-    - custom_lint
+  exclude:
+    - build/**
+    - lib/**.freezed.dart
+    - lib/**.g.dart
+    - android/**
+    - ios/**
 
 # formatter:
 #       page_width: 120
