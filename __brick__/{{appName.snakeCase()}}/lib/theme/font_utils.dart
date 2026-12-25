@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const weight100 = FontVariation('wght', 100);
 const weight200 = FontVariation('wght', 200);

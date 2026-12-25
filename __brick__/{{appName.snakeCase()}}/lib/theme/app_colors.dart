@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:{{appName.snakeCase()}}/theme/app_color_set.dart';
 
 class AppColors extends ThemeExtension<AppColors> {

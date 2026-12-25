@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:{{appName.snakeCase()}}/config/app_router_routes.dart';
 import 'package:{{appName.snakeCase()}}/core/extensions/context_extensions.dart';

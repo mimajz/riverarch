@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:{{appName.snakeCase()}}/config/app_router_controller.dart';
 import 'package:{{appName.snakeCase()}}/config/app_router_routes.dart';

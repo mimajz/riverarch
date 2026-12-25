@@ -1,6 +1,6 @@
 // GoRouter's redirect callback receives a BuildContext by design.
 // ignore_for_file: avoid_build_context_in_providers
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 

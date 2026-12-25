@@ -1,4 +1,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+{{#phoneOnly}}
+    <!-- Phone-only: hide the app from Android tablets in the Play Store. -->
+    <supports-screens
+        android:smallScreens="true"
+        android:normalScreens="true"
+        android:largeScreens="false"
+        android:xlargeScreens="false"
+        android:anyDensity="true" />
+{{/phoneOnly}}
     <application
         android:label="{{appName.snakeCase()}}"
         android:name="${applicationName}"

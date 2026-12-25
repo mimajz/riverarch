@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:{{appName.snakeCase()}}/core/extensions/context_extensions.dart';
 import 'package:{{appName.snakeCase()}}/theme/app_colors.dart';
 import 'package:{{appName.snakeCase()}}/theme/font_utils.dart';

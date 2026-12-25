@@ -13,4 +13,7 @@ void run(HookContext context) {
   // Mutually exclusive database backends (enum prompt).
   context.vars['useHive'] = database == 'hive';
   context.vars['useDrift'] = database == 'drift';
+
+  final phoneOnly = context.vars['phoneOnly'] == true;
+  context.logger.info('phoneOnly: $phoneOnly!');
 }

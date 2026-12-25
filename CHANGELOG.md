@@ -2,6 +2,14 @@
 
 All notable changes to this brick will be documented in this file.
 
+## 1.3.0+1
+
+### Changed
+
+- Migrated the generated app from deprecated `package:flutter/material.dart` to `package:material_ui`
+- Added a `phoneOnly` make prompt (default yes) that removes iPad orientations and iPad device family, and limits Android to phone screen sizes
+- Aligned `android/gradle.properties` with the current Flutter template flags
+
 ## 1.2.0+1
 
 ### Changed

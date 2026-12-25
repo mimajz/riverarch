@@ -44,6 +44,7 @@ The brick will prompt you for:
 - **Organization ID**: Your organization identifier (e.g., `com.example`)
 - **Backend**: Choose between no backend or AppWrite integration
 - **Database**: Choose between no database, Hive, or Drift local storage
+- **Phone only**: Restrict the app to phones (no iPad or Android tablets). Default is yes.
 
 ## Generated Project Structure
 
@@ -104,6 +105,7 @@ The generated project includes:
 - `hooks_riverpod` - State management
 - `go_router` - Navigation
 - `slang` - Localization
+- `material_ui` - Material Design widgets (replaces the deprecated `package:flutter/material.dart`)
 - `freezed` - Immutable classes
 - `flutter_hooks` - React hooks for Flutter
 - `riverpod_lint` - Riverpod analyzer plugin (configured in `analysis_options.yaml`)
